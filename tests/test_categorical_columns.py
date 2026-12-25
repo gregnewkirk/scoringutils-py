@@ -72,3 +72,12 @@ def test_sample_to_quantile():
     data = data[data.location == "DE"]
     res = su.as_forecast_quantile(su.as_forecast_sample(as_categorical(data)))
     assert_same(res, su.as_forecast_quantile(su.as_forecast_sample(data)))
+
+
+@pytest.mark.filterwarnings("ignore::FutureWarning")
+def test_get_duplicate_forecasts_counts():
+    data = pd.DataFrame(su.example_quantile())
+    data = pd.concat([data, data.iloc[1000:1003]], ignore_index=True)
+    res = su.get_duplicate_forecasts(as_categorical(data), counts=True)
+    assert (res["n_duplicates"] > 0).all()
+    assert_same(res, su.get_duplicate_forecasts(data, counts=True))

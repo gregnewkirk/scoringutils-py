@@ -33,7 +33,8 @@ Every release lists the upstream scoringutils version it was checked against.
 
 - Categorical grouping columns on pandas 2. `summarise_scores()` and
   `get_coverage()` returned extra rows of `NaN` for combinations of categories
-  that never occur in the data, and `get_pairwise_comparisons(by=...)` failed
+  that never occur in the data, `get_duplicate_forecasts(counts=True)` returned
+  extra rows with a count of 0, and `get_pairwise_comparisons(by=...)` failed
   when a category had no rows left after filtering. Only groups present in the
   data are now returned, as in R and on pandas 3.
 
