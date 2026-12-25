@@ -29,6 +29,14 @@ Every release lists the upstream scoringutils version it was checked against.
 
 - Allow scoringrules 0.12 (`scoringrules>=0.9,<0.13`). All tests pass on 0.12.0.
 
+### Fixed
+
+- Categorical grouping columns on pandas 2. `summarise_scores()` and
+  `get_coverage()` returned extra rows of `NaN` for combinations of categories
+  that never occur in the data, and `get_pairwise_comparisons(by=...)` failed
+  when a category had no rows left after filtering. Only groups present in the
+  data are now returned, as in R and on pandas 3.
+
 ## [0.2.0] - 2026-10-19
 
 Checked against R scoringutils 2.3.0 (CRAN, 2026-09-27) and scoringRules 1.1.3.

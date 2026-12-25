@@ -78,7 +78,7 @@ def get_coverage(forecast, by: str | Sequence[str] = "model") -> pd.DataFrame:
 
     by = list(dict.fromkeys(by + ["quantile_level", "interval_range"]))
     out = (
-        merged.groupby(by, sort=False, dropna=False)[new_metrics]
+        merged.groupby(by, sort=False, dropna=False, observed=True)[new_metrics]
         .agg(lambda s: np.mean(s.to_numpy()))
         .reset_index()
     )
