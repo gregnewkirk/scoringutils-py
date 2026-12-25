@@ -449,7 +449,7 @@ def _sample_to_quantile(data: ForecastSample, probs=None, type: int = 7):
 
     df = pd.DataFrame(data)
     by = [c for c in df.columns if c not in ("predicted", "sample_id")]
-    groups = df.groupby(by, sort=False, dropna=False)["predicted"]
+    groups = df.groupby(by, sort=False, dropna=False, observed=True)["predicted"]
     keys, values = [], []
     for key, s in groups:
         x = s.to_numpy(dtype=float)
@@ -610,7 +610,7 @@ def _assert_forecast_generic(data: pd.DataFrame, verbose: bool = True) -> None:
 def _group(df: pd.DataFrame, by: list[str]):
     if not by:
         return df.groupby(np.zeros(len(df)), sort=False)
-    return df.groupby(by, sort=False, dropna=False)
+    return df.groupby(by, sort=False, dropna=False, observed=True)
 
 
 def _check_number_per_forecast(data: pd.DataFrame, forecast_unit: list[str]):
