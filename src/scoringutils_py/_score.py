@@ -296,7 +296,11 @@ def score(forecast, metrics: Metrics | None = None) -> Scores:
 def _unit_ids(df: pd.DataFrame, forecast_unit: list[str]) -> np.ndarray:
     if not forecast_unit:
         return np.zeros(len(df), dtype=int)
-    return df.groupby(forecast_unit, sort=False, dropna=False).ngroup().to_numpy()
+    return (
+        df.groupby(forecast_unit, sort=False, dropna=False, observed=True)
+        .ngroup()
+        .to_numpy()
+    )
 
 
 def _finalise(parts: list[pd.DataFrame], metrics: Metrics) -> Scores:

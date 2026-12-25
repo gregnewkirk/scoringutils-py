@@ -133,7 +133,9 @@ def get_pairwise_comparisons(
     if not isinstance(rng, np.random.Generator):
         rng = np.random.default_rng(rng)
     if by:
-        groups = [g for _, g in scores.groupby(by, sort=False, dropna=False)]
+        groups = [
+            g for _, g in scores.groupby(by, sort=False, dropna=False, observed=True)
+        ]
     else:
         groups = [scores]
     results = [

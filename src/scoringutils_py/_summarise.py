@@ -61,7 +61,7 @@ def summarise_scores(
     df = pd.DataFrame(scores)[by + metric_cols].copy()
     for col in metric_cols:
         df[col] = df[col].to_numpy(dtype=float, na_value=np.nan)
-    grouped = df.groupby(by, sort=False, dropna=False)
+    grouped = df.groupby(by, sort=False, dropna=False, observed=True)
     out = grouped[metric_cols].agg(lambda s: fun(s.to_numpy(), **kwargs))
     out = out.reset_index()
     return new_scores(out, metrics)
